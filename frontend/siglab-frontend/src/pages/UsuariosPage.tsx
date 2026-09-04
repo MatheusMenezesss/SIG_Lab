@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { usuarioService } from '../services/usuarioService';
-import { Usuario, CriarUsuarioDTO, PerfilUsuario } from '../types/usuario';
+import type { Usuario, CriarUsuarioDTO} from '../types/usuario';
 
 export const UsuariosPage = () => {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);

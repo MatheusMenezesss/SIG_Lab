@@ -1,6 +1,6 @@
-import {api} from './api';
+import {api} from './axios';
 
-import { Usuario, CriarUsuarioDTO } from '../types/usuario';
+import type { Usuario, CriarUsuarioDTO } from '../types/usuario';
 
 //agrupa todas as requisições HTTP relacionadas a usuários em um único objeto, facilitando a manutenção e o uso dessas funções em outras partes do aplicativo.
 export const usuarioService = {

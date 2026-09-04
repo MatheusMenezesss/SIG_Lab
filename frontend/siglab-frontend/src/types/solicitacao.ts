@@ -1,5 +1,5 @@
-import { Usuario } from './auth';
-import { Equipamento } from './equipamento';
+import type { Usuario } from './usuario';
+import type { Equipamento } from './equipamento';
 
 export type StatusSolicitacao = 'PENDENTE' | 'APROVADA' | 'REJEITADA';
 
