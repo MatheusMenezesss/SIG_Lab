@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { authService } from '../services/authService';
 
 type ModalState = 'login' | 'register' | null;
 
@@ -7,6 +8,35 @@ export const LandingPage = () => {
 
   const closeModal = () => setActiveModal(null);
 
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setErro(null);
+    try {
+      // 1. Faz a requisição de login para a API
+      const dadosAuth = await authService.login(loginData);
+
+      // 2. Salva no contexto e no localStorage
+      login(dadosAuth);
+
+      // 3. Fecha o modal
+      closeModal();
+
+      // 4. Redireciona com base na role do usuário (Regra de Negócio do MVP)
+      if (dadosAuth.usuario.role === 'ADMIN') {
+        navigate('/admin/usuarios');
+      } else {
+        navigate('/dashboard');
+      }
+    } catch (err: any) {
+      setErro(err.response?.data?.message || 'E-mail ou senha inválidos.');
+    } finally {
+      setLoading(false);
+    }
+  };
   // Aqui você implementará as chamadas reais para a API posteriormente
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();

@@ -5,6 +5,8 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { LandingPage } from './pages/LandingPage';
 import { UsuariosPage } from './pages/UsuariosPage';
 
+import { UserDashboard } from './pages/UserDashboard';
+
 // Dashboard provisório
 const UserDashboard = () => <div className="p-10 text-xl">Dashboard do Usuário</div>;
 
