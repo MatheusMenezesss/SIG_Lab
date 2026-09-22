@@ -12,7 +12,7 @@ export const UsuariosPage = () => {
     nome: '',
     email: '',
     senha: '',
-    perfil: 'USER',
+    role: 'USER',
   });
 
   // Carrega os usuários ao abrir a tela
@@ -44,7 +44,7 @@ export const UsuariosPage = () => {
     try {
       await usuarioService.criar(formData);
       // Limpa os campos após o sucesso
-      setFormData({ nome: '', email: '', senha: '', perfil: 'USER' });
+      setFormData({ nome: '', email: '', senha: '', role: 'USER' });
       // Recarrega a listagem atualizada
       carregarUsuarios();
     } catch (err: any) {
@@ -103,13 +103,12 @@ export const UsuariosPage = () => {
             <label className="block text-sm font-medium text-gray-600 mb-1">Perfil</label>
             <select
               name="perfil"
-              value={formData.perfil}
+              value={formData.role}
               onChange={handleChange}
               className="w-full border border-gray-300 px-3 py-2 rounded-md focus:outline-blue-500 bg-white"
             >
               <option value="USER">USER</option>
               <option value="ADMIN">ADMIN</option>
-              <option value="ALUNO">ALUNO</option>
             </select>
           </div>
         </div>
@@ -147,7 +146,7 @@ export const UsuariosPage = () => {
                     <td className="py-3 text-gray-500">{u.email}</td>
                     <td className="py-3">
                       <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-semibold">
-                        {u.perfil}
+                        {u.role}
                       </span>
                     </td>
                   </tr>

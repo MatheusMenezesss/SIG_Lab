@@ -10,13 +10,13 @@ export interface CriarUsuarioDTO {
     nome: string;
     email: string;
     senha: string;
-    perfil: 'USER' | 'ADMIN';
+    role: 'USER' | 'ADMIN';
 }
 
 export interface Usuario {
     id: string;
     nome: string;
     email: string;
-    perfil: PerfilUsuario;
+    role: PerfilUsuario;
     ativo: boolean;
 }
